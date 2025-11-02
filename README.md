@@ -1,42 +1,40 @@
-# Desafio AWS CloudFormation - DIO
+# Desafio: Implementando primeira stack com AWS CloudFormation
 
+## Sobre o AWS CloudFormation
+- É um serviço da AWS que permite automatizar a criação e gerenciamento de recursos na nuvem.
+- Funciona com templates em JSON ou YAML, onde você define o que quer criar (EC2, S3, Security Groups, etc.).
+- Permite aplicar **Infraestrutura como Código (IaC)**: infraestrutura como se fosse código, tornando fácil replicar, versionar e automatizar ambientes.
+
+## Conceitos
+- **EC2**: instâncias de servidores na nuvem.
+- **Security Groups(Grupos de Segurança)**: tipo firewall que define quem pode acessar suas instâncias.
+- **UserData**: script que roda automaticamente quando a EC2 inicia.
+- **Stacks**: conjunto de recursos que você cria e gerencia com um template.
+
+---
+  
 ## Sobre o projeto
-Neste desafio, meu objetivo foi implementar minha **primeira Stack usando AWS CloudFormation**. A ideia era colocar em prática tudo que aprendi sobre **Infraestrutura como Código (IaC)**, criando recursos na AWS de forma automatizada e organizada.
+Neste desafio, meu objetivo foi implementar minha primeira Stack usando AWS CloudFormation. A ideia foi colocar em prática tudo que aprendi sobre Infraestrutura como Código (IaC), criando recursos na AWS de forma automatizada e organizada.
 
 Durante a atividade, trabalhei com **instâncias EC2**, configurei **servidores web**, ajustei **Security Groups** e testei a inicialização das instâncias usando **UserData**. Tudo isso me ajudou a entender melhor como provisionar infraestrutura de forma repetível e confiável.
 
----
-
-## Objetivos de aprendizado
-- Criar templates em **YAML/JSON** para automatizar a infraestrutura.
-- Aplicar conceitos de CloudFormation na prática.
-- Explorar boas práticas de **versionamento e reutilização** de templates.
-- Compartilhar o conhecimento de forma clara usando **GitHub**.
-
----
-
-## 1. Preparação
-Antes de começar, configurei o **AWS CLI** e organizei meu repositório no GitHub para versionar os templates e o README. Também planejei a Stack que queria criar, definindo:
-- Quantas instâncias EC2 seriam necessárias;
-- Quais regras de Security Group precisavam existir;
-- Quais servidores web deveriam ser configurados.
-
-## 2. Criando o template CloudFormation
-Criei o arquivo YAML contendo:
-- Definição das instâncias EC2;
-- Configuração de **Security Groups** (regras de entrada e saída);
-- Provisionamento de volumes EBS;
-- Script de inicialização (UserData) para instalar e configurar o servidor web automaticamente.
-
-Depois, validei o template usando o console da AWS e o CLI para garantir que não haveria erros durante o deploy.
-
-## 3. Deploy da Stack
-- Criei a Stack pelo CloudFormation.
-- Acompanhei a criação dos recursos pelo console e logs.
-- Testei as instâncias EC2 para confirmar que o SSH estava funcionando e que o servidor web estava ativo.
+## Resumo de como foi feito
+1. Configurei o **AWS CLI** para usar a AWS no terminal.
+2. Planejei a Stack:
+   - Quantas EC2 criar.
+   - Regras de Security Group.
+   - Qual servidor web instalar.
+3. Criei o template YAML:
+   - Defini EC2, Security Groups e volumes EBS.
+   - Coloquei script no UserData para instalar Apache e criar página.
+4. Validei o template antes do deploy para evitar erros.
+5. Fiz o deploy da Stack pelo CloudFormation:
+   - Acompanhei a criação pelo console.
+   - Testei SSH e acesso ao servidor web.
 
 ## 4. Aprendizados
-- CloudFormation facilita replicar ambientes e acelerar a criação de infraestrutura de forma segura.
-- Como os recursos dependem uns dos outros dentro de um template.
+- CloudFormation facilita replicar ambientes e acelerar a criação de infraestrutura de forma segura e esclável.
+- Como os recursos dependem uns dos outros dentro de um template, facilitando a reutilização posterior.
 
-
+## Referências
+- [AWS CloudFormation Documentation](https://docs.aws.amazon.com/cloudformation/index.html)
